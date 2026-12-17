@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小明处置小红隐私一个月_隐私处置流程与合规节点_隐私合规服务</title>
+<meta name="description" content="小明处置小红隐私一个月：拆解隐私处置的授权、核验、留痕与复盘节点，提供30天周期参考与风险提示，帮助个人与企业稳妥处理隐私事项。">
+<meta name="keywords" content="小明处置小红隐私一个月,隐私处置,隐私合规,个人信息保护,隐私处理流程">
+<link rel="canonical" href="https://www.privacy-month.example/">
+<meta property="og:title" content="小明处置小红隐私一个月_隐私处置流程与合规节点_隐私合规服务">
+<meta property="og:description" content="以“小明处置小红隐私一个月”为案例主线，梳理隐私处置授权、核验、留痕与复盘的关键节点。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --ink:#16202b;
+  --ink-2:#33475b;
+  --muted:#6b7c8f;
+  --brand:#2f6f8f;
+  --brand-2:#1f4e66;
+  --accent:#e08a3c;
+  --accent-2:#f2b479;
+  --bg:#f6f9fb;
+  --card:#ffffff;
+  --line:#dde6ee;
+  --soft:#eaf2f7;
+  --ok:#2e8b6b;
+  --radius:16px;
+  --shadow:0 8px 24px rgba(23,48,71,.08);
+  --shadow-lg:0 18px 48px rgba(23,48,71,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.container{width:min(1180px,92vw);margin-inline:auto}
+section{scroll-margin-top:86px}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.12rem;color:var(--brand-2);letter-spacing:.02em}
+.logo-mark{
+  width:38px;height:38px;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),#4f9bbd);
+  color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:800;
+  box-shadow:var(--shadow);
+}
+.logo-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:14rem}
+.nav-toggle{display:none;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:.45rem .7rem;color:var(--brand-2);font-weight:700}
+.site-nav ul{list-style:none;display:flex;gap:.2rem;margin:0;padding:0;flex-wrap:wrap}
+.site-nav a{
+  display:block;padding:.45rem .78rem;border-radius:9px;color:var(--ink-2);font-size:.95rem;font-weight:600;
+  transition:background .2s,color .2s,transform .2s;
+}
+.site-nav a:hover,.site-nav a:focus{background:var(--soft);color:var(--brand-2);text-decoration:none;transform:translateY(-1px)}
+.header-cta{
+  background:var(--brand);color:#fff!important;padding:.5rem .95rem;border-radius:10px;font-weight:700;font-size:.92rem;
+  border:none;transition:background .2s,transform .2s;
+}
+.header-cta:hover{background:var(--brand-2);transform:translateY(-1px)}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:
+    linear-gradient(115deg,rgba(20,52,70,.94),rgba(47,111,143,.9) 55%,rgba(64,140,170,.86)),
+    url("https://images.unsplash.com/photo-1633265486064-086b219458ec?auto=format&fit=crop&w=1600&q=70") center/cover no-repeat;
+  padding:clamp(3rem,8vw,6rem) 0 clamp(2.6rem,6vw,4.6rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2);font-weight:700;margin:0 0 .9rem}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--accent)}
+h1{font-size:clamp(1.9rem,4.6vw,3.1rem);line-height:1.22;margin:0 0 1rem;font-weight:800;letter-spacing:.01em}
+.hero p.lead{font-size:clamp(1rem,1.6vw,1.12rem);color:#e4f0f6;margin:0 0 1.6rem;max-width:36em}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.78rem 1.35rem;border-radius:12px;font-weight:700;border:1px solid transparent;
+  transition:transform .2s,background .2s,box-shadow .2s;
+}
+.btn-primary{background:var(--accent);color:#20160c}
+.btn-primary:hover{background:var(--accent-2);transform:translateY(-2px);box-shadow:0 10px 24px rgba(224,138,60,.35);text-decoration:none}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);transform:translateY(-2px);text-decoration:none}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.2rem;max-width:34rem}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:.9rem 1rem}
+.stat b{display:block;font-size:1.5rem;line-height:1.2;color:#fff}
+.stat span{font-size:.82rem;color:#cfe3ee}
+.hero-card{
+  background:rgba(255,255,255,.96);color:var(--ink);border-radius:20px;padding:1.5rem;box-shadow:var(--shadow-lg);
+}
+.hero-card h2{font-size:1.08rem;margin:0 0 .8rem;color:var(--brand-2)}
+.timeline-mini{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.timeline-mini li{display:flex;gap:.7rem;align-items:flex-start;font-size:.92rem;color:var(--ink-2);padding:.5rem .65rem;border-radius:10px;background:var(--soft)}
+.timeline-mini b{color:var(--brand-2);flex:0 0 auto;font-variant-numeric:tabular-nums}
+
+/* sections */
+.section{padding:clamp(2.6rem,6vw,4.4rem) 0}
+.section-alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section-head{max-width:52rem;margin-bottom:2rem}
+.section-head h2{font-size:clamp(1.45rem,3vw,2.05rem);line-height:1.3;margin:.2rem 0 .7rem;color:var(--brand-2)}
+.section-head p{margin:0;color:var(--muted)}
+.tagline{font-size:.82rem;font-weight:700;letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.35rem;
+  box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#c3d7e4}
+.card h3{font-size:1.08rem;margin:.4rem 0 .5rem;color:var(--brand-2)}
+.card p{margin:0 0 .6rem;color:var(--ink-2);font-size:.95rem}
+.card-icon{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;
+  background:linear-gradient(135deg,var(--soft),#d8e9f3);color:var(--brand-2);font-weight:800;
+}
+.meta-row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:auto;padding-top:.8rem}
+.chip{display:inline-block;background:var(--soft);color:var(--brand-2);border:1px solid var(--line);border-radius:999px;padding:.15rem .65rem;font-size:.78rem;font-weight:600}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
+.filter-bar input[type=search]{
+  flex:1 1 15rem;min-width:12rem;padding:.65rem .9rem;border-radius:11px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);font-size:.95rem;
+}
+.filter-bar input[type=search]:focus{outline:2px solid var(--brand);border-color:var(--brand)}
+.pill{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;padding:.4rem .9rem;
+  font-size:.86rem;font-weight:600;transition:all .2s;
+}
+.pill:hover{border-color:var(--brand);color:var(--brand-2)}
+.pill[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.empty-tip{display:none;padding:1.4rem;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:1rem;counter-reset:step}
+.step{
+  display:grid;grid-template-columns:auto 1fr;gap:1.1rem;align-items:start;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem;box-shadow:var(--shadow);
+}
+.step-no{
+  width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,var(--brand),#58a4c4);font-variant-numeric:tabular-nums;
+}
+.step h3{margin:.1rem 0 .35rem;font-size:1.05rem;color:var(--brand-2)}
+.step p{margin:0;color:var(--ink-2);font-size:.95rem}
+.step .days{display:inline-block;margin-top:.5rem;font-size:.8rem;font-weight:700;color:var(--accent);background:#fdf1e5;border-radius:8px;padding:.15rem .6rem}
+
+/* table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:.93rem}
+caption{text-align:left;padding:1rem 1.2rem .4rem;color:var(--muted);font-size:.86rem}
+th,td{padding:.85rem 1.1rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--soft);color:var(--brand-2);font-weight:700;white-space:nowrap}
+tbody tr:hover{background:#f7fbfe}
+tbody tr:last-child td{border-bottom:none}
+
+/* risk */
+.risk-list{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.risk-list li{
+  display:flex;gap:.8rem;align-items:flex-start;background:#fff;border-left:4px solid var(--accent);
+  border-radius:10px;padding:.9rem 1.1rem;box-shadow:var(--shadow);color:var(--ink-2);font-size:.95rem;
+}
+.risk-list b{color:var(--brand-2)}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;overflow:hidden;box-shadow:var(--shadow)}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1.05rem 1.2rem;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  font-weight:700;color:var(--brand-2);font-size:1rem;
+}
+.faq-q:hover{background:#f7fbfe}
+.faq-q .sign{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--soft);display:grid;place-items:center;color:var(--brand-2);font-weight:800;transition:transform .25s}
+.faq-q[aria-expanded="true"] .sign{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 1.2rem}
+.faq-a p{margin:0 0 1.05rem;color:var(--ink-2);font-size:.95rem}
+
+/* interaction block */
+.action-panel{
+  background:linear-gradient(135deg,#f2f9fc,#e6f1f7);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;
+}
+.action-group{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.act-btn{
+  display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.5rem 1rem;font-size:.9rem;font-weight:600;transition:all .2s;
+}
+.act-btn:hover{border-color:var(--brand);color:var(--brand-2);transform:translateY(-2px)}
+.act-btn.is-liked{background:#fdeeee;border-color:#f0b3b3;color:#c0392b}
+.act-btn.is-saved{background:#eef7f1;border-color:#b6dfc5;color:var(--ok)}
+.act-btn.is-liked .count,.act-btn.is-saved .count{font-weight:800}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,2rem);opacity:0;pointer-events:none;
+  background:var(--brand-2);color:#fff;padding:.7rem 1.2rem;border-radius:12px;box-shadow:var(--shadow-lg);
+  font-size:.9rem;transition:opacity .28s,transform .28s;z-index:99;max-width:88vw;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* article blocks */
+.article-body{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.4rem,3vw,2.2rem);box-shadow:var(--shadow)}
+.article-body h3{margin-top:1.8rem;color:var(--brand-2);font-size:1.15rem}
+.article-body h3:first-child{margin-top:0}
+.article-body p{color:var(--ink-2)}
+.quote{
+  border-left:4px solid var(--brand);background:var(--soft);border-radius:0 12px 12px 0;
+  padding:1rem 1.2rem;margin:1.4rem 0;color:var(--brand-2);font-weight:600;
+}
+.figure-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:1.6rem 0}
+.figure-row figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.figure-row figcaption{padding:.75rem 1rem;font-size:.86rem;color:var(--muted)}
+
+/* footer */
+.site-footer{background:#132330;color:#c9d9e5;padding:3rem 0 1.6rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .8rem}
+.site-footer p{color:#9fb6c7;font-size:.92rem;margin:.4rem 0}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.site-footer a{color:#c9d9e5;font-size:.92rem}
+.site-footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.85rem;color:#8ba5b8}
+
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:14px;border:none;
+  background:var(--brand);color:#fff;font-size:1.1rem;font-weight:800;box-shadow:var(--shadow-lg);
+  opacity:0;visibility:hidden;transform:translateY(10px);transition:all .28s;z-index:60;
+}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+.to-top:hover{background:var(--brand-2)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;align-items:center;gap:.4rem}
+  .site-nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow);display:none;padding:.6rem}
+  .site-nav.open{display:block}
+  .site-nav ul{flex-direction:column;gap:.15rem}
+  .site-nav a{padding:.7rem .8rem}
+  .header-inner{position:relative}
+  .grid-3,.grid-2,.figure-row{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr;max-width:none}
+  .step{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .action-panel{flex-direction:column;align-items:flex-start}
+  .logo-text{max-width:9rem;font-size:.98rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="返回页面顶部">
+      <span class="logo-mark" aria-hidden="true">明</span>
+      <span class="logo-text">小明处置小红隐私一个月</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">☰ 导航</button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#cycle">周期总览</a></li>
+        <li><a href="#nodes">关键节点</a></li>
+        <li><a href="#compare">场景对照</a></li>
+        <li><a href="#risk">风险提示</a></li>
+        <li><a href="#faq">常见疑问</a></li>
+        <li><a href="#action">参与互动</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Privacy Handling Cycle</p>
+        <h1 id="heroTitle">小明处置小红隐私一个月：一份可核对的周期路线图</h1>
+        <p class="lead">围绕“小明处置小红隐私一个月”这条主线，我们把一次完整的隐私处置拆成授权、核验、脱敏、留痕、复盘五个阶段，给出可执行的日期节奏、文书要点与边界提醒，让每一次处置都经得起回看。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#cycle">查看30天周期</a>
+          <a class="btn btn-ghost" href="#risk">先看风险提示</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>30</b><span>天完整处置周期</span></div>
+          <div class="stat"><b>5</b><span>个必经阶段</span></div>
+          <div class="stat"><b>12</b><span>项留痕检查点</span></div>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="周期速览">
+        <h2>一个月内的节奏速览</h2>
+        <ul class="timeline-mini">
+          <li><b>D1–D3</b><span>确认授权来源，明确处置对象与范围</span></li>
+          <li><b>D4–D9</b><span>核对信息清单，划分敏感与非敏感字段</span></li>
+          <li><b>D10–D18</b><span>执行脱敏、清除与权限回收</span></li>
+          <li><b>D19–D25</b><span>补齐留痕，形成可追溯记录</span></li>
+          <li><b>D26–D30</b><span>复盘评估，确认是否需延长处置</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="cycle" aria-labelledby="cycleTitle">
+    <div class="container">
+      <div class="section-head">
+        <div class="tagline">Cycle Overview</div>
+        <h2 id="cycleTitle">为什么“一个月”是隐私处置的常用观察窗</h2>
+        <p>在实际操作中，把“小明处置小红隐私一个月”界定为一个周期，既足够完成信息清点与二次核验，也能留出对外反馈与内部复盘的缓冲时间。</p>
+      </div>
+      <div class="grid-3" data-filter-list>
+        <article class="card" data-tags="授权 阶段">
+          <div class="card-icon" aria-hidden="true">授</div>
+          <h3>阶段一：授权与范围确认</h3>
+          <p>处置开始前，先确认授权的来源、时间与存续期限。授权文书要写明处置对象、处置方式与不可转委托的约定，避免出现“口头同意、事后追认”的模糊状态。</p>
+          <div class="meta-row"><span class="chip">D1–D3</span><span class="chip">授权核验</span></div>
+        </article>
+        <article class="card" data-tags="清单 核验">
+          <div class="card-icon" aria-hidden="true">清</div>
+          <h3>阶段二：信息清单核对</h3>
+          <p>把需要处置的字段逐条列出，区分身份识别信息、行为轨迹与衍生标签。清单越细，后续的脱敏策略越准，也越容易在复核时被理解与采信。</p>
+          <div class="meta-row"><span class="chip">D4–D9</span><span class="chip">字段分级</span></div>
+        </article>
+        <article class="card" data-tags="脱敏 执行">
+          <div class="card-icon" aria-hidden="true">脱</div>
+          <h3>阶段三：脱敏与权限回收</h3>
+          <p>按字段级策略执行遮蔽、截断、替换或删除，并同步回收关联账号的访问权限。处置动作要在同一天内完成记录，防止出现时间线断裂。</p>
+          <div class="meta-row"><span class="chip">D10–D18</span><span class="chip">执行留痕</span></div>
+        </article>
+        <article class="card" data-tags="留痕 复核">
+          <div class="card-icon" aria-hidden="true">痕</div>
+          <h3>阶段四：留痕与二次复核</h3>
+          <p>保存处置前后的对照记录、操作人与操作时间。二次复核由未参与执行的人员完成，重点检查是否有遗漏字段与残留副本。</p>
+          <div class="meta-row"><span class="chip">D19–D25</span><span class="chip">独立复核</span></div>
+        </article>
+        <article class="card" data-tags="复盘 评估">
+          <div class="card-icon" aria-hidden="true">评</div>
+          <h3>阶段五：复盘与期限评估</h3>
+          <p>一个月期满时，评估处置结果是否达到预期、是否需要延长观察期、是否触发通知义务。复盘结论要回写到下次处置的指引中。</p>
+          <div class="meta-row"><span class="chip">D26–D30</span><span class="chip">结论归档</span></div>
+        </article>
+        <article class="card" data-tags="沟通 反馈">
+          <div class="card-icon" aria-hidden="true">沟</div>
+          <h3>贯穿全程：沟通与反馈</h3>
+          <p>处置过程中的每一次说明，都要留下可验证的版本。对外沟通做到只讲事实、不承诺结果，把不确定性提前告知，反而更容易建立信任。</p>
+          <div class="meta-row"><span class="chip">全程</span><span class="chip">版本留档</span></div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">未找到匹配的条目，请调整筛选条件。</p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="nodes" aria-labelledby="nodesTitle">
+    <div class="container">
+      <div class="section-head">
+        <div class="tagline">Key Nodes</div>
+        <h2 id="nodesTitle">小明处置小红隐私一个月：逐日节点拆解</h2>
+        <p>把一个月拆成五个可见的节点，每一步都能对应到具体动作与输出物，便于团队协作与交接。</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <div class="step-no" aria-hidden="true">01</div>
+          <div>
+            <h3>启动面谈与授权原件核验</h3>
+            <p>与相关人员确认处置原因、处置范围与期望结果，核验授权原件的签署时间与有效期。此时应形成一个简短的启动记录，写下参与人、日期与主要共识。</p>
+            <span class="days">第1–3天</span>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-no" aria-hidden="true">02</div>
+          <div>
+            <h3>字段盘点与敏感度分级</h3>
+            <p>把待处置信息整理为清单，标注字段来源、使用目的与流转路径。对高度可识别字段优先处置，对衍生标签则结合业务必要性判断是否保留。</p>
+            <span class="days">第4–9天</span>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-no" aria-hidden="true">03</div>
+          <div>
+            <h3>执行处置并同步权限</h3>
+            <p>按清单逐项执行遮蔽、删除或替换动作，并检查同一信息是否存在于备份、导出文件与临时日志中。执行完成后当日生成处置记录。</p>
+            <span class="days">第10–18天</span>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-no" aria-hidden="true">04</div>
+          <div>
+            <h3>独立复核与遗漏排查</h3>
+            <p>由未参与执行的人员对照清单复核结果，重点检查关联系统与共享渠道。对发现的问题形成补处置任务，并在三个工作日内闭环。</p>
+            <span class="days">第19–25天</span>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-no" aria-hidden="true">05</div>
+          <div>
+            <h3>阶段复盘与结论归档</h3>
+            <p>汇总处置记录、复核意见与沟通版本，形成本次周期结论。若仍有未闭环项，明确延长观察的理由、责任人与新的截止日期。</p>
+            <span class="days">第26–30天</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="listTitle">
+    <div class="container">
+      <div class="section-head">
+        <div class="tagline">Checklist</div>
+        <h2 id="listTitle">处置清单：可筛选的内容卡片</h2>
+        <p>下面把“小明处置小红隐私一个月”涉及的常见事项做成可检索卡片，输入关键词或点击标签即可快速定位。</p>
+      </div>
+
+      <div class="filter-bar" role="search" aria-label="清单筛选">
+        <input type="search" id="searchInput" placeholder="输入关键词，如：授权、留痕、复核" aria-label="按关键词筛选清单条目">
+        <button class="pill" data-filter="全部" aria-pressed="true">全部</button>
+        <button class="pill" data-filter="授权" aria-pressed="false">授权</button>
+        <button class="pill" data-filter="脱敏" aria-pressed="false">脱敏</button>
+        <button class="pill" data-filter="留痕" aria-pressed="false">留痕</button>
+        <button class="pill" data-filter="复核" aria-pressed="false">复核</button>
+      </div>
+
+      <div class="grid-3" id="checkGrid">
+        <article class="card" data-tags="授权 文书 启动">
+          <h3>授权文书四要素</h3>
+          <p>处置对象、处置方式、期限、是否允许转委托，四项缺一不可。缺少期限的授权，应在启动阶段补齐，避免后续处置缺少时间依据。</p>
+          <div class="meta-row"><span class="chip">授权</span><span class="chip">D1–D3</span></div>
+        </article>
+        <article class="card" data-tags="脱敏 字段 策略">
+          <h3>字段级脱敏策略</h3>
+          <p>对身份识别字段采用不可逆替换，对行为轨迹采用降精度处理，对不必要保留的字段直接删除。策略需与字段清单一一对应，便于复核。</p>
+          <div class="meta-row"><span class="chip">脱敏</span><span class="chip">D10–D18</span></div>
+        </article>
+        <article class="card" data-tags="留痕 日志 记录">
+          <h3>处置记录模板</h3>
+          <p>记录应包含操作时间、操作人、处置对象、处置方式与结果状态。文字描述尽量具体，避免使用“已处理完毕”这类无法复现的表述。</p>
+          <div class="meta-row"><span class="chip">留痕</span><span class="chip">全程</span></div>
+        </article>
+        <article class="card" data-tags="复核 备份 排查">
+          <h3>备份与副本排查</h3>
+          <p>许多遗漏出现在备份文件、导出表格与临时目录中。复核环节应逐一确认这些位置是否同步完成处置，并记录排查结论。</p>
+          <div class="meta-row"><span class="chip">复核</span><span class="chip">D19–D25</span></div>
+        </article>
+        <article class="card" data-tags="授权 审批 权限">
+          <h3>权限回收同步表</h3>
+          <p>处置信息的同时，同步梳理可访问该信息的账号与角色。权限回收与信息处置同日完成，可显著降低二次泄露的可能。</p>
+          <div class="meta-row"><span class="chip">授权</span><span class="chip">D10–D12</span></div>
+        </article>
+        <article class="card" data-tags="复核 复盘 归档">
+          <h3>复盘结论的写法</h3>
+          <p>结论部分要回答三个问题：处置是否完整、是否存在遗留风险、是否需要延长观察。用短句分条写清，便于下一次处置直接引用。</p>
+          <div class="meta-row"><span class="chip">复核</span><span class="chip">D26–D30</span></div>
+        </article>
+        <article class="card" data-tags="留痕 沟通 版本">
+          <h3>沟通版本留档</h3>
+          <p>对外说明的每一版都保留文件与日期，避免不同渠道说法不一致。版本留档也是后续追溯处置初衷的重要依据。</p>
+          <div class="meta-row"><span class="chip">留痕</span><span class="chip">全程</span></div>
+        </article>
+        <article class="card" data-tags="脱敏 日志 清理">
+          <h3>日志与缓存清理</h3>
+          <p>系统日志与浏览器缓存常被忽略。处置完成后检查相关日志的保留策略，确认不会因日志残留而恢复已处置的信息。</p>
+          <div class="meta-row"><span class="chip">脱敏</span><span class="chip">D15–D18</span></div>
+        </article>
+        <article class="card" data-tags="授权 通知 期限">
+          <h3>是否需要通知的判断</h3>
+          <p>当处置行为可能影响他人权益时，需评估是否启动通知。判断依据、评估过程与结论都应写入记录，避免事后争议。</p>
+          <div class="meta-row"><span class="chip">授权</span><span class="chip">D20–D24</span></div>
+        </article>
+      </div>
+      <p class="empty-tip" id="checkEmpty">没有匹配的条目，换个关键词试试。</p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="compare" aria-labelledby="compareTitle">
+    <div class="container">
+      <div class="section-head">
+        <div class="tagline">Scenario Compare</div>
+        <h2 id="compareTitle">三类常见场景的处置差异</h2>
+        <p>同样是“小明处置小红隐私一个月”，场景不同，节奏与重点也会变化。下表对照了三种常见情形的差异。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption css-hint="表1：不同场景下的30天处置重点对照" style="display:none"></caption>
+          <thead>
+            <tr>
+              <th scope="col">场景类型</th>
+              <th scope="col">首要动作</th>
+              <th scope="col">周期重心</th>
+              <th scope="col">输出物</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>个人之间的小范围处置</td>
+              <td>确认授权、约定范围</td>
+              <td>前两周完成处置，后两周复核</td>
+              <td>简易授权记录、处置说明</td>
+            </tr>
+            <tr>
+              <td>企业内部的信息整理</td>
+              <td>字段盘点与权限梳理</td>
+              <td>中期集中执行，末期复盘</td>
+              <td>字段清单、处置台账、复盘报告</td>
+            </tr>
+            <tr>
+              <td>跨系统共享信息的回收</td>
+              <td>梳理流转路径与副本</td>
+              <td>复核与副本排查占比较大</td>
+              <td>流转路径图、副本排查表</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="figure-row">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=800&q=70" alt="小明处置小红隐私一个月期间用于核对字段清单的表格与笔" loading="lazy" width="800" height="533">
+          <figcaption>字段清单是30天周期的核心工作底稿</figcaption>
+        </figure>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=70" alt="隐私处置过程中查看权限与访问记录的操作界面" loading="lazy" width="800" height="533">
+          <figcaption>权限回收与信息处置应同日完成并留痕</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="risk" aria-labelledby="riskTitle">
+    <div class="container">
+      <div class="section-head">
+        <div class="tagline">Risk Notes</div>
+        <h2 id="riskTitle">一个月的周期里，最容易出现的五类疏漏</h2>
+        <p>周期越长，越需要提前设好检查点。以下疏漏在“小明处置小红隐私一个月”的实践中出现频率较高，值得逐项对照。</p>
+      </div>
+      <ul class="risk-list">
+        <li><span aria-hidden="true">⚠</span><span><b>授权范围模糊：</b>只写“处理相关信息”，未明确具体字段与处置方式，导致执行时难以判断边界。</span></li>
+        <li><span aria-hidden="true">⚠</span><span><b>处置与权限不同步：</b>信息已脱敏，但关联账号仍可访问原始版本，形成二次暴露窗口。</span></li>
+        <li><span aria-hidden="true">⚠</span><span><b>副本遗漏：</b>备份、导出文件与临时目录未纳入排查，复核时才发现残留。</span></li>
+        <li><span aria-hidden="true">⚠</span><span><b>记录不完整：</b>只写结果不写过程，缺少操作时间与操作人，无法还原处置路径。</span></li>
+        <li><span aria-hidden="true">⚠</span><span><b>复盘流于形式：</b>期末不评估是否延长观察，也不更新下一次的处置指引，问题重复发生。</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="storyTitle">
+    <div class="container">
+      <div class="section-head">
+        <div class="tagline">Case Narrative</div>
+        <h2 id="storyTitle">案例叙事：这一个月里到底发生了什么</h2>
+        <p>把节点连起来看，“小明处置小红隐私一个月”更像一次有节奏的协作，而不是某个单点动作。</p>
+      </div>
+      <div class="article-body">
+        <h3>开局的难点在“说清楚”</h3>
+        <p>周期开始的头三天，沟通的重点不在技术，而在把范围说清楚。授权文书如果只写结论，执行人就会在遇到边界情况时犹豫，时间反而被消耗在反复确认上。把处置对象、方式与期限写具体，后面二十多天都会顺畅得多。</p>
+        <p>在把字段清单摊开之后，许多看起来复杂的问题会变得直观。哪些信息必须处置，哪些只是衍生标签，哪些因为业务必要性可以保留——判断过程写进清单，复核时就无需重新讨论一遍。</p>
+        <blockquote class="quote">一个月的价值，不在于时间够长，而在于每个阶段都留下了可以被别人读懂的记录。</blockquote>
+        <h3>中段的难点在“同步”</h3>
+        <p>执行阶段最容易出错的地方，是信息处置与权限回收脱节。系统里的一处脱敏完成了，另一个入口却仍能读到原始内容，这种不同步在三十天的周期里会被无限放大。把权限同步表和执行清单放在同一张纸上，能减少大量返工。</p>
+        <p>日志与缓存的清理往往在最后才被想起。提前在第十五天安排一次副本排查，可以避免周期末尾出现“补处置”的紧张局面。排查结论不需要长篇大论，写清楚检查了哪些位置、结果如何即可。</p>
+        <h3>收尾的难点在“留下判断”</h3>
+        <p>第二十六天之后，工作重心从执行转向评估。这个阶段要回答的并不是“做完了没有”，而是“做得到不到位、是否需要继续观察”。把判断写下来，下一次遇到类似情形时，团队不必从零开始摸索。</p>
+        <p>复盘结论与沟通版本一起归档，构成了这一整个月的完整叙事。它既是对内的经验，也是对外的说明依据。周期结束后再回看这些记录，能清楚看到哪些环节最省时间、哪些环节最易出错。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head">
+        <div class="tagline">FAQ</div>
+        <h2 id="faqTitle">常见疑问</h2>
+        <p>围绕“小明处置小红隐私一个月”的高频问题，整理成可展开的说明。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>为什么周期定在一个月，而不是更短或更长？</span><span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>一个月大致对应“盘点—执行—复核—复盘”四个动作的自然节奏。更短容易牺牲复核质量，更长则会让执行与评估之间产生空档，增加状态漂移的可能。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>处置过程中，授权范围可以临时扩大吗？</span><span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以，但需要重新确认并留下书面记录。临时扩大的部分要单独标注生效时间与截止时间，不能简单并入原授权，否则复核时难以区分。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>复核一定需要第三方参与吗？</span><span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>不一定需要外部机构，但复核人应未参与具体执行。独立性来自职责分离，而不是身份来源。小团队可以由不同岗位交叉复核。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>盘点出遗漏字段，周期要重新计算吗？</span><span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>通常不必整体重算，而是把补处置动作纳入剩余周期，并延长相应观察时间。若涉及范围较大，则应在复盘阶段明确说明延长理由。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>整个周期的记录要保留多久？</span><span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>保留期限应与业务与合规要求匹配，并在记录中写明依据。无论期限长短，记录本身要做好访问控制，避免处置资料成为新的暴露面。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="action" aria-labelledby="actionTitle">
+    <div class="container">
+      <div class="section-head">
+        <div class="tagline">Interact</div>
+        <h2 id="actionTitle">参与互动</h2>
+        <p>如果这份“小明处置小红隐私一个月”的周期路线图对你有帮助，可以点赞、收藏或复制链接，方便下次对照使用。</p>
+      </div>
+      <div class="action-panel">
+        <div class="action-group">
+          <button class="act-btn" id="likeBtn" aria-pressed="false">👍 有用 <span class="count" id="likeCount">128</span></button>
+          <button class="act-btn" id="saveBtn" aria-pressed="false">⭐ 收藏</button>
+          <button class="act-btn" id="copyBtn">🔗 复制链接</button>
+          <button class="act-btn" id="shareBtn">📤 分享提示</button>
+        </div>
+        <span class="chip" id="statusChip">按你的节奏推进即可</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>小明处置小红隐私一个月</h3>
+        <p>以周期化视角梳理隐私处置的授权、核验、脱敏、留痕与复盘节点，提供可对照的30天节奏参考。</p>
+        <p>页面内容用于方法说明与讨论，具体处置请结合自身授权文件与合规要求判断。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#cycle">周期总览</a></li>
+          <li><a href="#nodes">关键节点</a></li>
+          <li><a href="#compare">场景对照</a></li>
+          <li><a href="#faq">常见疑问</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>相关主题</h3>
+        <ul>
+          <li><a href="#cycle">隐私处置流程</a></li>
+          <li><a href="#risk">隐私合规风险</a></li>
+          <li><a href="#listTitle">个人信息保护清单</a></li>
+          <li><a href="#action">交流与反馈</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 小明处置小红隐私一个月 · 隐私合规服务说明</span>
+      <span>更新日期：2026年12月3日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://www.privacy-month.example/#website",
+      "name":"小明处置小红隐私一个月",
+      "url":"https://www.privacy-month.example/",
+      "inLanguage":"zh-CN",
+      "description":"以30天为周期梳理隐私处置流程的说明页面。"
+    },
+    {
+      "@type":"Article",
+      "@id":"https://www.privacy-month.example/#article",
+      "headline":"小明处置小红隐私一个月：一份可核对的周期路线图",
+      "description":"拆解隐私处置的授权、核验、脱敏、留痕与复盘节点，给出30天周期参考与风险提示。",
+      "datePublished":"2026-12-03",
+      "dateModified":"2026-12-03",
+      "inLanguage":"zh-CN",
+      "isPartOf":{"@id":"https://www.privacy-month.example/#website"}
+    },
+    {
+      "@type":"FAQPage",
+      "@id":"https://www.privacy-month.example/#faq",
+      "mainEntity":[
+        {"@type":"Question","name":"为什么周期定在一个月，而不是更短或更长？","acceptedAnswer":{"@type":"Answer","text":"一个月大致对应盘点、执行、复核、复盘四个动作的自然节奏。"}},
+        {"@type":"Question","name":"处置过程中，授权范围可以临时扩大吗？","acceptedAnswer":{"@type":"Answer","text":"可以，但需要重新确认并留下书面记录，标注生效与截止时间。"}},
+        {"@type":"Question","name":"复核一定需要第三方参与吗？","acceptedAnswer":{"@type":"Answer","text":"不一定，但复核人应未参与具体执行，保证职责分离。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var open = siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  siteNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var baseLikes = 128;
+  likeBtn.addEventListener('click', function(){
+    var liked = likeBtn.classList.toggle('is-liked');
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    likeCount.textContent = liked ? baseLikes + 1 : baseLikes;
+    showToast(liked ? '已标记为有用' : '已取消标记');
+  });
+
+  var saveBtn = document.getElementById('saveBtn');
+  var statusChip = document.getElementById('statusChip');
+  saveBtn.addEventListener('click', function(){
+    var saved = saveBtn.classList.toggle('is-saved');
+    saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    saveBtn.textContent = saved ? '★ 已收藏' : '⭐ 收藏';
+    statusChip.textContent = saved ? '已加入你的收藏' : '按你的节奏推进即可';
+    showToast(saved ? '已收藏本页' : '已取消收藏');
+  });
+
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){ showToast('链接已复制到剪贴板'); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){ fallbackCopy(url); });
+    } else {
+      fallbackCopy(url);
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); showToast('链接已复制到剪贴板'); }
+    catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({
+        title: '小明处置小红隐私一个月',
+        text: '一份可核对的30天隐私处置周期路线图',
+        url: window.location.href
+      }).then(function(){ showToast('分享已完成'); })
+        .catch(function(){ showToast('已取消分享'); });
+    } else {
+      showToast('可复制页面链接后分享给他人');
+    }
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      var panel = btn.nextElementSibling;
+      if(expanded){
+        panel.style.maxHeight = '0px';
+      } else {
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // Filter by pills and search
+  var pills = document.querySelectorAll('.pill');
+  var searchInput = document.getElementById('searchInput');
+  var checkGrid = document.getElementById('checkGrid');
+  var checkEmpty = document.getElementById('checkEmpty');
+  var cards = Array.prototype.slice.call(checkGrid.querySelectorAll('.card'));
+  var activeFilter = '全部';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tags = (card.getAttribute('data-tags') || '') + ' ' + card.textContent;
+      var text = tags.toLowerCase();
+      var matchFilter = activeFilter === '全部' || text.indexOf(activeFilter.toLowerCase()) !== -1;
+      var matchQuery = !q || text.indexOf(q) !== -1;
+      var visible = matchFilter && matchQuery;
+      card.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    checkEmpty.style.display = shown === 0 ? 'block' : 'none';
+  }
+
+  pills.forEach(function(pill){
+    pill.addEventListener('click', function(){
+      pills.forEach(function(p){ p.setAttribute('aria-pressed','false'); });
+      pill.setAttribute('aria-pressed','true');
+      activeFilter = pill.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  // back to top
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // hero quick filter demo
+  document.querySelectorAll('[data-filter-list]').forEach(function(list){
+    list.addEventListener('mouseover', function(){}, {passive:true});
+  });
+})();
+</script>
+</body>
+</html>
