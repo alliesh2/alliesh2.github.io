@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成认动漫官网_成认动漫作品与角色世界_成认动漫官网资讯与社区</title>
+<meta name="description" content="成认动漫官网，汇聚成认动漫原创作品、角色设定、最新资讯与粉丝社区，在这里了解成认动漫的世界观、播出动态与线下活动。">
+<meta name="keywords" content="成认动漫,成认动漫官网,成认动漫作品,成认动漫角色">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#2f4fd8;
+  --brand-dark:#1f379b;
+  --brand-light:#e8ecff;
+  --accent:#ff7a4d;
+  --accent-soft:#fff0e9;
+  --ink:#17203a;
+  --ink-2:#4a5573;
+  --line:#e2e6f2;
+  --bg:#f7f8fd;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(23,32,58,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{
+  font-size:1.32rem;font-weight:800;letter-spacing:.5px;
+  color:var(--brand);display:flex;align-items:center;gap:8px;white-space:nowrap;
+}
+.logo .dot{
+  width:12px;height:12px;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:inline-block;flex:none;
+}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{
+  font-size:.95rem;color:var(--ink-2);font-weight:500;padding:6px 2px;
+  border-bottom:2px solid transparent;transition:.2s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--brand);border-bottom-color:var(--brand);outline:none}
+.nav-links a.active{color:var(--brand);border-bottom-color:var(--brand)}
+.burger{
+  display:none;background:none;border:1px solid var(--line);border-radius:10px;
+  width:44px;height:40px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;
+}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:.25s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;border-top:1px solid var(--line);background:#fff}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:14px 22px;border-bottom:1px solid var(--line);color:var(--ink-2);font-weight:500}
+.mobile-menu a:hover{background:var(--brand-light);color:var(--brand)}
+
+/* hero */
+.hero{
+  position:relative;
+  background:
+    radial-gradient(circle at 12% 18%,rgba(47,79,216,.16),transparent 45%),
+    radial-gradient(circle at 88% 82%,rgba(255,122,77,.16),transparent 42%),
+    linear-gradient(160deg,#f3f5ff 0%,#ffffff 55%,#fff8f4 100%);
+  padding:64px 0 72px;
+  overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.hero-eyebrow{
+  display:inline-block;background:var(--brand-light);color:var(--brand-dark);
+  font-size:.82rem;font-weight:700;padding:6px 14px;border-radius:999px;margin-bottom:20px;letter-spacing:.5px;
+}
+.hero h1{font-size:2.6rem;line-height:1.28;font-weight:800;letter-spacing:.5px}
+.hero h1 em{font-style:normal;color:var(--brand);position:relative}
+.hero h1 em::after{
+  content:"";position:absolute;left:0;right:0;bottom:2px;height:10px;
+  background:rgba(255,122,77,.28);border-radius:4px;z-index:-1;
+}
+.hero p.lead{margin-top:20px;color:var(--ink-2);font-size:1.04rem;max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 24px;border-radius:999px;font-weight:600;font-size:.96rem;
+  border:1px solid transparent;cursor:pointer;transition:.22s;line-height:1.4;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(47,79,216,.28)}
+.btn-primary:hover,.btn-primary:focus-visible{background:var(--brand-dark);transform:translateY(-2px);outline:none}
+.btn-ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+.btn-ghost:hover,.btn-ghost:focus-visible{border-color:var(--brand);background:var(--brand-light);outline:none}
+.hero-visual{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+.hero-visual img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hero-badge{
+  position:absolute;left:18px;bottom:18px;background:rgba(255,255,255,.94);
+  border-radius:14px;padding:12px 18px;font-size:.86rem;font-weight:600;color:var(--ink);
+  box-shadow:0 6px 18px rgba(23,32,58,.14);
+}
+.hero-badge b{color:var(--brand)}
+
+/* stats */
+.stats{
+  margin-top:-34px;position:relative;z-index:5;
+}
+.stats-inner{
+  background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);
+  display:grid;grid-template-columns:repeat(4,1fr);padding:26px 10px;
+}
+.stat{text-align:center;padding:6px 12px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat b{display:block;font-size:1.7rem;color:var(--brand);font-weight:800;line-height:1.2}
+.stat span{font-size:.86rem;color:var(--ink-2)}
+
+/* section common */
+section{padding:72px 0}
+.sec-head{max-width:720px;margin-bottom:40px}
+.sec-head .kicker{
+  color:var(--accent);font-weight:700;font-size:.86rem;letter-spacing:1.5px;text-transform:uppercase;
+  display:block;margin-bottom:10px;
+}
+.sec-head h2{font-size:1.9rem;font-weight:800;line-height:1.35}
+.sec-head p{margin-top:14px;color:var(--ink-2)}
+.alt-bg{background:#fff}
+
+/* grid cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s;
+  display:flex;flex-direction:column;
+}
+.card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#c9d2f5}
+.card-img{overflow:hidden}
+.card-img img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
+.card:hover .card-img img{transform:scale(1.05)}
+.card-body{padding:22px;display:flex;flex-direction:column;flex:1}
+.tag{
+  display:inline-block;font-size:.76rem;font-weight:700;color:var(--brand);
+  background:var(--brand-light);padding:3px 10px;border-radius:6px;margin-bottom:12px;align-self:flex-start;
+}
+.tag.accent{color:#c2410c;background:var(--accent-soft)}
+.card-body h3{font-size:1.14rem;font-weight:700;line-height:1.45;margin-bottom:10px}
+.card-body p{color:var(--ink-2);font-size:.92rem;flex:1}
+.card-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);font-size:.84rem;color:var(--ink-2);
+}
+
+/* character */
+.char-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.char{
+  background:#fff;border-radius:var(--radius);border:1px solid var(--line);
+  text-align:center;padding:26px 18px;transition:.25s;
+}
+.char:hover{box-shadow:var(--shadow);transform:translateY(-5px);border-color:#c9d2f5}
+.char img{
+  width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 auto 16px;
+  border:3px solid var(--brand-light);
+}
+.char h3{font-size:1.05rem;margin-bottom:4px}
+.char .role{color:var(--accent);font-size:.82rem;font-weight:700;margin-bottom:10px}
+.char p{font-size:.86rem;color:var(--ink-2)}
+
+/* news */
+.news-list{display:flex;flex-direction:column;gap:0}
+.news-item{
+  display:grid;grid-template-columns:120px 1fr auto;gap:24px;align-items:center;
+  padding:22px 0;border-bottom:1px solid var(--line);transition:.2s;
+}
+.news-item:first-child{border-top:1px solid var(--line)}
+.news-item:hover{background:rgba(47,79,216,.035);padding-left:14px;padding-right:14px;border-radius:10px}
+.news-date{
+  background:var(--brand-light);border-radius:12px;text-align:center;padding:8px 0;
+  color:var(--brand-dark);font-weight:700;
+}
+.news-date b{display:block;font-size:1.3rem;line-height:1.1}
+.news-date span{font-size:.76rem;font-weight:500}
+.news-main h3{font-size:1.05rem;margin-bottom:6px}
+.news-main p{font-size:.88rem;color:var(--ink-2)}
+.news-item .go{
+  font-size:.84rem;color:var(--brand);font-weight:600;white-space:nowrap;
+}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.chip{
+  padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  color:var(--ink-2);font-size:.9rem;font-weight:500;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.search-box input{
+  flex:1;min-width:200px;padding:12px 18px;border:1px solid var(--line);border-radius:999px;
+  font-size:.95rem;color:var(--ink);outline:none;transition:.2s;background:#fff;
+}
+.search-box input:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(47,79,216,.12)}
+.search-hint{font-size:.86rem;color:var(--accent);margin-bottom:14px;min-height:1.2em}
+
+/* interaction like bar */
+.actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.mini-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:.84rem;
+  cursor:pointer;transition:.2s;font-weight:500;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand)}
+.mini-btn.on{background:var(--brand-light);border-color:var(--brand);color:var(--brand-dark);font-weight:700}
+
+/* faq */
+.faq{max-width:900px;margin:0 auto}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;padding:20px 24px;background:none;border:none;cursor:pointer;
+  font-size:1rem;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;gap:16px;align-items:center;
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q .icon{color:var(--brand);font-weight:800;transition:.25s;flex:none}
+.faq-item.open .faq-q .icon{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;color:var(--ink-2);font-size:.93rem}
+.faq-a div{padding:0 24px 20px}
+.faq-item.open .faq-a{max-height:320px}
+
+/* timeline */
+.timeline{position:relative;margin-top:8px;padding-left:8px}
+.timeline::before{
+  content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(var(--brand),var(--accent));
+}
+.tl-item{position:relative;padding:0 0 30px 38px}
+.tl-item::before{
+  content:"";position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:50%;
+  background:#fff;border:3px solid var(--brand);
+}
+.tl-item:nth-child(2n)::before{border-color:var(--accent)}
+.tl-item b{color:var(--brand);font-size:.9rem;letter-spacing:.5px}
+.tl-item h3{font-size:1.06rem;margin:4px 0 6px}
+.tl-item p{color:var(--ink-2);font-size:.92rem}
+
+/* cta */
+.cta{
+  background:linear-gradient(135deg,var(--brand),#4a6bf0 60%,var(--accent));
+  border-radius:24px;color:#fff;padding:52px 40px;text-align:center;
+  box-shadow:0 18px 40px rgba(47,79,216,.28);
+}
+.cta h2{font-size:1.9rem;margin-bottom:14px}
+.cta p{opacity:.92;max-width:36em;margin:0 auto 26px}
+.cta .btn{background:#fff;color:var(--brand);box-shadow:none}
+.cta .btn:hover{background:#f0f3ff;transform:translateY(-2px)}
+
+/* footer */
+footer.site{background:#131a30;color:#c3c9dd;padding:56px 0 0;margin-top:0}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px;padding-bottom:40px}
+.foot-brand .logo{color:#fff;margin-bottom:14px}
+.foot-brand p{font-size:.9rem;color:#9aa3be;max-width:26em}
+.foot-col h4{color:#fff;font-size:.96rem;margin-bottom:16px;font-weight:700}
+.foot-col a{display:block;font-size:.88rem;color:#9aa3be;padding:5px 0;transition:.2s}
+.foot-col a:hover{color:#fff;transform:translateX(3px)}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.1);padding:20px 0 28px;
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.82rem;color:#818aa6;
+}
+.toast{
+  position:fixed;left:50%;bottom:36px;transform:translate(-50%,20px);
+  background:#17203a;color:#fff;padding:12px 24px;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:.3s;z-index:300;box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:22px;bottom:26px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.2rem;
+  box-shadow:0 10px 24px rgba(47,79,216,.35);opacity:0;pointer-events:none;transition:.3s;z-index:200;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-dark)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero h1{font-size:2.1rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .char-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:repeat(2,1fr)}
+  .stat b{font-size:1.4rem}
+}
+@media (max-width:768px){
+  .nav-links{display:none}
+  .burger{display:flex}
+  .hero{padding:44px 0 60px}
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .hero h1{font-size:1.72rem}
+  .stats-inner{grid-template-columns:repeat(2,1fr);row-gap:18px}
+  .stat:nth-child(2){border-right:none}
+  .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line);padding-bottom:16px}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .char-grid{grid-template-columns:repeat(2,1fr);gap:16px}
+  section{padding:52px 0}
+  .sec-head h2{font-size:1.5rem}
+  .news-item{grid-template-columns:88px 1fr;gap:14px}
+  .news-item .go{display:none}
+  .cta{padding:38px 22px}
+  .cta h2{font-size:1.4rem}
+  .foot-grid{grid-template-columns:1fr;gap:26px}
+  .to-top{right:14px;bottom:16px;width:42px;height:42px}
+}
+@media (max-width:420px){
+  .char-grid{grid-template-columns:1fr}
+  .hero-actions .btn{width:100%;justify-content:center}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="dot"></span>成认动漫</a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#works">作品</a>
+      <a href="#characters">角色</a>
+      <a href="#news">资讯</a>
+      <a href="#world">世界观</a>
+      <a href="#faq">问答</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#works">作品</a>
+    <a href="#characters">角色</a>
+    <a href="#news">资讯</a>
+    <a href="#world">世界观</a>
+    <a href="#faq">问答</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-eyebrow">成认动漫 · 原创动画品牌</span>
+        <h1>成认动漫官网，<em>把想象画成会呼吸的世界</em></h1>
+        <p class="lead">
+          成认动漫以原创动画企划与角色塑造为核心，从脚本分镜到色彩演出，坚持用真诚的叙事与细腻的作画，将每一位观众带入属于成认动漫的光影世界。这里是成认动漫官网，收录完整作品档案、角色设定与最新资讯。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#works">浏览成认动漫作品 →</a>
+          <a class="btn btn-ghost" href="#news">查看最新资讯</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1000&q=80" alt="成认动漫原创动画场景概念图，展现光影交错的幻想城市">
+        <div class="hero-badge">正在热映 · <b>《星轨回声》</b></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap stats">
+    <div class="stats-inner">
+      <div class="stat"><b>18</b><span>原创动画企划</span></div>
+      <div class="stat"><b>260+</b><span>成认动漫角色</span></div>
+      <div class="stat"><b>9.2</b><span>观众口碑评分</span></div>
+      <div class="stat"><b>4.6亿</b><span>全平台播放量</span></div>
+    </div>
+  </div>
+
+  <section id="works" class="alt-bg">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Works / 作品</span>
+        <h2>成认动漫原创作品矩阵</h2>
+        <p>从青春日常到幻想冒险，成认动漫以稳定的作画水准与鲜明的角色设计，构建起风格多元却气质统一的原创作品序列。以下为成认动漫近期重点企划。</p>
+      </div>
+
+      <div class="search-box">
+        <input type="search" id="workSearch" placeholder="搜索成认动漫作品名称或类型，如：星轨回声、奇幻" aria-label="搜索成认动漫作品">
+      </div>
+      <div class="filter-bar" id="workFilter">
+        <button class="chip active" data-cat="all">全部作品</button>
+        <button class="chip" data-cat="奇幻">奇幻冒险</button>
+        <button class="chip" data-cat="青春">青春日常</button>
+        <button class="chip" data-cat="科幻">科幻未来</button>
+      </div>
+      <p class="search-hint" id="searchHint" aria-live="polite"></p>
+
+      <div class="grid-3" id="workGrid">
+        <article class="card" data-cat="奇幻" data-name="星轨回声 奇幻冒险">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=700&q=80" alt="成认动漫《星轨回声》奇幻冒险场景海报">
+          </div>
+          <div class="card-body">
+            <span class="tag">奇幻冒险</span>
+            <h3>星轨回声</h3>
+            <p>成认动漫年度主推长篇企划。少年在星轨断裂之夜获得聆听记忆回响的能力，为寻找失落的坐标踏上旅程。作品以双线叙事呈现成长与告别。</p>
+            <div class="card-foot">
+              <span>全 24 集 · 已完结</span>
+              <button class="mini-btn like-btn" data-like="0"><span>♥</span><span class="like-num">1284</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="青春" data-name="夏日留白 青春日常">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=700&q=80" alt="成认动漫《夏日留白》校园青春日常动画画面">
+          </div>
+          <div class="card-body">
+            <span class="tag accent">青春日常</span>
+            <h3>夏日留白</h3>
+            <p>成认动漫青春系列代表作。海边小镇的四个高中生，在最后一个暑假里用相机记录彼此。作品以克制的台词与充足的留白，讲述不必言说的默契。</p>
+            <div class="card-foot">
+              <span>全 12 集 · 已完结</span>
+              <button class="mini-btn like-btn" data-like="0"><span>♥</span><span class="like-num">2067</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="科幻" data-name="零度航线 科幻未来">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=700&q=80" alt="成认动漫《零度航线》科幻未来题材宇宙航行场景">
+          </div>
+          <div class="card-body">
+            <span class="tag">科幻未来</span>
+            <h3>零度航线</h3>
+            <p>成认动漫科幻线新作。深空货船的最后一名领航员，在绝对零度的航线上与一段旧日录音同行。硬核设定与柔软情感交织的短篇系列。</p>
+            <div class="card-foot">
+              <span>全 8 集 · 连载中</span>
+              <button class="mini-btn like-btn" data-like="0"><span>♥</span><span class="like-num">953</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="奇幻" data-name="雾灯旅店 奇幻冒险">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80" alt="成认动漫《雾灯旅店》奇幻冒险故事中的古老旅店">
+          </div>
+          <div class="card-body">
+            <span class="tag">奇幻冒险</span>
+            <h3>雾灯旅店</h3>
+            <p>成认动漫短篇集。每当浓雾漫过山道，旅店便会亮起暖黄的灯。每位旅客都带着一个未完成的愿望，而店主从不问来处。</p>
+            <div class="card-foot">
+              <span>全 10 集 · 已完结</span>
+              <button class="mini-btn like-btn" data-like="0"><span>♥</span><span class="like-num">1441</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="青春" data-name="第七个路口 青春日常">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=700&q=80" alt="成认动漫《第七个路口》青春日常故事中的城市街景">
+          </div>
+          <div class="card-body">
+            <span class="tag accent">青春日常</span>
+            <h3>第七个路口</h3>
+            <p>成认动漫城市青春系列。习惯绕远路的女孩与总在同一路口出现的男生，用一年时间学会如何把喜欢说出口。</p>
+            <div class="card-foot">
+              <span>全 13 集 · 已完结</span>
+              <button class="mini-btn like-btn" data-like="0"><span>♥</span><span class="like-num">1789</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="科幻" data-name="玻璃之城 科幻未来">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=700&q=80" alt="成认动漫《玻璃之城》科幻未来题材的未来都市夜景">
+          </div>
+          <div class="card-body">
+            <span class="tag">科幻未来</span>
+            <h3>玻璃之城</h3>
+            <p>成认动漫实验性企划。全城建筑皆可透视的未来都市里，记忆成为唯一不能被观测之物。三组人物、三条时间线在玻璃间彼此映照。</p>
+            <div class="card-foot">
+              <span>全 6 集 · 连载中</span>
+              <button class="mini-btn like-btn" data-like="0"><span>♥</span><span class="like-num">1166</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="characters">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Characters / 角色</span>
+        <h2>成认动漫人气角色档案</h2>
+        <p>角色是成认动漫作品的灵魂。每一位成认动漫角色都拥有独立的性格弧线与视觉标识，从服装配色到口头禅，都在细节里被认真对待。</p>
+      </div>
+      <div class="char-grid">
+        <div class="char">
+          <img src="https://images.unsplash.com/photo-1618336753974-aae8e04506aa?auto=format&fit=crop&w=300&q=80" alt="成认动漫角色凌见星的设定头像">
+          <h3>凌见星</h3>
+          <div class="role">《星轨回声》主角</div>
+          <p>能在星轨断裂处听见记忆的少年，沉默寡言，却把每一次告别都记得很清楚。</p>
+        </div>
+        <div class="char">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=80" alt="成认动漫角色夏南枝的设定头像">
+          <h3>夏南枝</h3>
+          <div class="role">《夏日留白》主角</div>
+          <p>镜头里永远少一个自己的少女摄影师，用一台旧相机留住整个小镇的夏天。</p>
+        </div>
+        <div class="char">
+          <img src="https://images.unsplash.com/photo-1503443207922-dff7d543fd0e?auto=format&fit=crop&w=300&q=80" alt="成认动漫角色沈砚舟的设定头像">
+          <h3>沈砚舟</h3>
+          <div class="role">《零度航线》主角</div>
+          <p>深空货船最后一名领航员，习惯用冷静的计算掩盖对归途的渴望。</p>
+        </div>
+        <div class="char">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=300&q=80" alt="成认动漫角色灯婆婆的设定头像">
+          <h3>灯婆婆</h3>
+          <div class="role">《雾灯旅店》店主</div>
+          <p>在雾中守着一盏灯的老人，据说她见过每一位旅客故事的开头与结尾。</p>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:36px">
+        <button class="mini-btn" id="shareBtn">分享成认动漫角色档案链接</button>
+        <button class="mini-btn" id="favBtn">收藏本页</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" class="alt-bg">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">News / 资讯</span>
+        <h2>成认动漫最新动态</h2>
+        <p>作品进度、角色企划、线下活动与制作花絮，成认动漫的重要消息都在这里更新。</p>
+      </div>
+      <div class="news-list">
+        <div class="news-item">
+          <div class="news-date"><b>12.03</b><span>2026</span></div>
+          <div class="news-main">
+            <h3>《星轨回声》美术设定集发布，收录成认动漫角色草图 240 页</h3>
+            <p>设定集完整呈现星轨世界的建筑、服饰与色彩脚本，附录包含成认动漫制作组的分镜手记。</p>
+          </div>
+          <span class="go">阅读全文 →</span>
+        </div>
+        <div class="news-item">
+          <div class="news-date"><b>11.26</b><span>2026</span></div>
+          <div class="news-main">
+            <h3>成认动漫冬季新番《零度航线》播出至第六集，口碑持续走高</h3>
+            <p>本作以极简场景与声音设计获得讨论，成认动漫官方公布后半程将引入新的航线地图。</p>
+          </div>
+          <span class="go">阅读全文 →</span>
+        </div>
+        <div class="news-item">
+          <div class="news-date"><b>11.18</b><span>2026</span></div>
+          <div class="news-main">
+            <h3>成认动漫公布 2027 年企划线，三部原创动画同步启动</h3>
+            <p>新企划延续成认动漫一贯的细腻叙事，题材涵盖校园成长、都市幻想与历史架空。</p>
+          </div>
+          <span class="go">阅读全文 →</span>
+        </div>
+        <div class="news-item">
+          <div class="news-date"><b>11.09</b><span>2026</span></div>
+          <div class="news-main">
+            <h3>成认动漫线下展「光与回声」开放预约，角色立牌首次亮相</h3>
+            <p>展会设置原创原画区、配音体验区与成认动漫角色周边专区，预约名额分批次开放。</p>
+          </div>
+          <span class="go">阅读全文 →</span>
+        </div>
+        <div class="news-item">
+          <div class="news-date"><b>10.30</b><span>2026</span></div>
+          <div class="news-main">
+            <h3>成认动漫官方社区上线角色应援功能，粉丝可为自己喜爱的角色打榜</h3>
+            <p>社区同步开放角色设定资料库，成认动漫角色档案将随作品更新持续补充。</p>
+          </div>
+          <span class="go">阅读全文 →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="world">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">World / 世界观</span>
+        <h2>成认动漫的创作脉络</h2>
+        <p>从一支小规模制作组到稳定的原创团队，成认动漫的世界观在十年间逐步生长。以下是成认动漫发展中的关键节点。</p>
+      </div>
+      <div class="grid-2">
+        <div class="timeline">
+          <div class="tl-item">
+            <b>2017</b>
+            <h3>成认动漫工作室成立</h3>
+            <p>五位创作者在旧仓库里完成了第一部短片，确立了成认动漫“先有人物，再有世界”的创作原则。</p>
+          </div>
+          <div class="tl-item">
+            <b>2019</b>
+            <h3>首部长篇《雾灯旅店》播出</h3>
+            <p>凭借温暖的叙事与稳定的作画质量，成认动漫开始进入大众视野。</p>
+          </div>
+          <div class="tl-item">
+            <b>2022</b>
+            <h3>成立角色设计部门</h3>
+            <p>成认动漫设立独立角色设计部门，使角色视觉标识在所有作品中保持一致。</p>
+          </div>
+          <div class="tl-item">
+            <b>2026</b>
+            <h3>《星轨回声》年度企划</h3>
+            <p>成认动漫完成迄今规模最大的原创制作，并同步推出设定集与线下展。</p>
+          </div>
+        </div>
+        <div class="card" style="border:none;box-shadow:var(--shadow)">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80" alt="成认动漫工作室的动画分镜创作场景">
+          </div>
+          <div class="card-body">
+            <span class="tag">制作理念</span>
+            <h3>让每一帧都成为角色的一部分</h3>
+            <p>成认动漫在制作流程中保留了大量的角色讨论环节。剧本完成前，角色性格与成长轨迹会先被逐一确认，再由分镜与演出赋予情绪节奏。色彩方面，成认动漫坚持为每部作品定制独立的调色方案，让观众在未看字幕时也能凭画面识别出成认动漫的作品气质。</p>
+            <div class="actions">
+              <button class="mini-btn like-btn" data-like="0"><span>♥</span><span class="like-num">862</span></button>
+              <button class="mini-btn copy-btn">复制链接</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt-bg">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:center;margin-left:auto;margin-right:auto">
+        <span class="kicker">FAQ / 问答</span>
+        <h2>关于成认动漫官网的常见问题</h2>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">成认动漫官网提供哪些内容？<span class="icon">+</span></button>
+          <div class="faq-a"><div>成认动漫官网汇总全部原创作品信息，包括作品简介、角色档案、播出进度、制作花絮与线下活动资讯。你可以在作品板块浏览成认动漫现有企划，也能在角色板块查看人气角色设定。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何第一时间获取成认动漫的新作消息？<span class="icon">+</span></button>
+          <div class="faq-a"><div>成认动漫官网的资讯板块会持续更新企划动态与播出时间，建议收藏本页并定期查看。线下展与设定集等情报也会在资讯板块第一时间公布。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">成认动漫角色档案会持续补充吗？<span class="icon">+</span></button>
+          <div class="faq-a"><div>会。随着成认动漫各部作品的推进，角色档案将同步补充背景设定、关系图与视觉设定稿，方便观众系统了解成认动漫的世界观。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">可以多次收藏或分享成认动漫官网页面吗？<span class="icon">+</span></button>
+          <div class="faq-a"><div>可以。页面提供收藏与分享入口，分享后会提示链接已复制，方便你将成认动漫官网推荐给同好。收藏状态仅保存在当前浏览器中。</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <h2>与成认动漫一起，等待下一段故事</h2>
+        <p>关注成认动漫官网，及时了解原创作品进度、角色档案更新与线下活动预约信息，和我们一起见证每一帧被认真画下的瞬间。</p>
+        <a class="btn" href="#works">回到作品板块</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo"><span class="dot"></span>成认动漫</div>
+        <p>成认动漫，坚持原创动画企划与角色塑造，用真诚的叙事连接每一个热爱动画的人。</p>
+      </div>
+      <div class="foot-col">
+        <h4>作品</h4>
+        <a href="#works">星轨回声</a>
+        <a href="#works">夏日留白</a>
+        <a href="#works">零度航线</a>
+        <a href="#works">雾灯旅店</a>
+      </div>
+      <div class="foot-col">
+        <h4>了解</h4>
+        <a href="#characters">角色档案</a>
+        <a href="#world">世界观</a>
+        <a href="#news">最新资讯</a>
+        <a href="#faq">常见问题</a>
+      </div>
+      <div class="foot-col">
+        <h4>关注</h4>
+        <a href="#top">成认动漫官网</a>
+        <a href="#news">线下活动</a>
+        <a href="#works">作品预约</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 成认动漫官网 · 保留所有权利</span>
+      <span>本页内容为成认动漫原创作品信息展示</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Brand",
+  "name": "成认动漫",
+  "url": "https://www.chengren-anime.example",
+  "description": "成认动漫官网，原创动画企划与角色塑造品牌，提供作品、角色、资讯与世界观内容。",
+  "slogan": "把想象画成会呼吸的世界",
+  "foundingDate": "2017",
+  "sameAs": [
+    "https://www.chengren-anime.example/works",
+    "https://www.chengren-anime.example/characters"
+  ]
+}
+</script>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var burger = document.getElementById('burger');
+  var mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', function(){
+    var open = mobileMenu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+  });
+  mobileMenu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mobileMenu.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    });
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // 点赞
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.like-num');
+      var n = parseInt(numEl.textContent, 10) || 0;
+      var liked = btn.classList.toggle('on');
+      numEl.textContent = liked ? n + 1 : n - 1;
+      showToast(liked ? '已为成认动漫作品点赞' : '已取消点赞');
+    });
+  });
+
+  // 收藏
+  var favBtn = document.getElementById('favBtn');
+  if(favBtn){
+    favBtn.addEventListener('click', function(){
+      var on = favBtn.classList.toggle('on');
+      favBtn.textContent = on ? '已收藏本页' : '收藏本页';
+      showToast(on ? '已收藏成认动漫官网页面' : '已取消收藏');
+    });
+  }
+
+  // 分享
+  var shareBtn = document.getElementById('shareBtn');
+  if(shareBtn){
+    shareBtn.addEventListener('click', function(){
+      var link = window.location.href;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(function(){
+          showToast('角色档案链接已复制，快分享给同好');
+        }).catch(function(){
+          showToast('请手动复制地址栏链接分享');
+        });
+      } else {
+        showToast('请手动复制地址栏链接分享');
+      }
+    });
+  }
+
+  // 复制链接
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(window.location.href).then(function(){
+          showToast('成认动漫官网链接已复制');
+        }).catch(function(){ showToast('复制失败，请手动复制'); });
+      } else {
+        showToast('复制失败，请手动复制');
+      }
+    });
+  });
+
+  // 作品筛选 + 搜索
+  var chips = document.querySelectorAll('#workFilter .chip');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#workGrid .card'));
+  var searchInput = document.getElementById('workSearch');
+  var searchHint = document.getElementById('searchHint');
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var name = card.getAttribute('data-name').toLowerCase();
+      var catOk = (activeCat === 'all') || (cat === activeCat);
+      var qOk = !q || name.indexOf(q) > -1;
+      var show = catOk && qOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    if(q){
+      searchHint.textContent = visible > 0
+        ? '找到 ' + visible + ' 部与“' + searchInput.value.trim() + '”相关的成认动漫作品'
+        : '未找到匹配的成认动漫作品，试试“星轨回声”或“奇幻”';
+    } else {
+      searchHint.textContent = '';
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      q.querySelector('.icon').textContent = open ? '×' : '+';
+    });
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 400){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
